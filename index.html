@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICK STORE - Loja de Tênis Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        /* HEADER */
+        header {
+            background: #000;
+            padding: 20px 0;
+            border-bottom: 3px solid #ff0000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff0000;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ff0000;
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .search-bar input::placeholder {
+            color: #999;
+        }
+
+        .cart-btn {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .cart-btn:hover {
+            background: #cc0000;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ffff00;
+            color: #000;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .banner p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .banner-btn {
+            background: #ffff00;
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .banner-btn:hover {
+            background: #fff;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* FILTROS */
+        .filtros {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border: 2px solid #ff0000;
+        }
+
+        .filtros h2 {
+            color: #ff0000;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filtro-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filtro-item label {
+            color: #ff0000;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .filtro-item input,
+        .filtro-item select {
+            padding: 10px;
+            background: #000;
+            border: 2px solid #ff0000;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .filtro-item input:focus,
+        .filtro-item select:focus {
+            outline: none;
+            background: #1a1a1a;
+            border-color: #ffff00;
+        }
+
+        /* TITULO SECAO */
+        .secao-titulo {
+            font-size: 36px;
+            color: #ff0000;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 3px solid #ff0000;
+            padding-bottom: 15px;
+        }
+
+        /* GRID DE PRODUTOS */
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .produto-card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .produto-card:hover {
+            border-color: #ff0000;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .produto-imagem {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            border-bottom: 2px solid #333;
+            overflow: hidden;
+        }
+
+        .produto-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .produto-info {
+            padding: 20px;
+        }
+
+        .produto-marca {
+            color: #ff0000;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .produto-nome {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .produto-descricao {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .produto-rating {
+            color: #ffff00;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .produto-preco {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffff00;
+            margin-bottom: 15px;
+        }
+
+        .tamanhos {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tamanho-btn {
+            padding: 8px 12px;
+            background: #000;
+            border: 2px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .tamanho-btn:hover {
+            border-color: #ff0000;
+        }
+
+        .tamanho-btn.selecionado {
+            background: #ff0000;
+            border-color: #ff0000;
+            color: #fff;
+        }
+
+        .btn-comprar {
+            width: 100%;
+            padding: 12px;
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background: #ffff00;
+            color: #000;
+        }
+
+        /* CARRINHO MODAL */
+        .modal-carrinho {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: flex-end;
+        }
+
+        .modal-carrinho.ativo {
+            display: flex;
+        }
+
+        .carrinho-conteudo {
+            background: #000;
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            border-left: 3px solid #ff0000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carrinho-header {
+            background: #ff0000;
+            color: #000;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fechar-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .carrinho-itens {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .carrinho-item {
+            background: #1a1a1a;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #333;
+        }
+
+        .carrinho-item-nome {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .carrinho-item-tamanho {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .carrinho-item-preco {
+            color: #ffff00;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .carrinho-item-controle {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .qty-btn {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .qty-btn:hover {
+            background: #ffff00;
+            color: #000;
+        }
+
+        .remover-btn {
+            background: #cc0000;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .remover-btn:hover {
+            background: #ff0000;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .carrinho-resumo {
+            background: #1a1a1a;
+            border-top: 2px solid #ff0000;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .resumo-total {
+            font-size: 20px;
+            color: #ffff00;
+            border-top: 2px solid #ff0000;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-finalizar {
+            width: 100%;
+            padding: 15px;
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn-finalizar:hover {
+            background: #ffff00;
+            color: #000;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            border-top: 3px solid #ff0000;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: #ff0000;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 12px;
+        }
+
+        /* NOTIFICACAO */
+        .notificacao {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff0000;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .produtos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .header-top {
+                flex-wrap: wrap;
+            }
+
+            .search-bar {
+                order: 3;
+                flex-basis: 100%;
+                margin: 10px 0 0 0;
+            }
+
+            .filtros-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .carrinho-conteudo {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-top">
+            <div class="logo">KICK STORE</div>
+            <div class="search-bar">
+                <input type="text" id="busca" placeholder="Buscar tênis..." onchange="filtrar()">
+            </div>
+            <button class="cart-btn" onclick="abrirCarrinho()">
+                🛒 CARRINHO
+                <span class="cart-count" id="contadorCarrinho">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <h1>TÊNIS PREMIUM</h1>
+        <p>As melhores marcas do mundo em um só lugar</p>
+        <button class="banner-btn" onclick="document.querySelector('.container').scrollIntoView({behavior: 'smooth'})">
+            COMPRAR AGORA
+        </button>
+    </section>
+
+    <!-- MAIN -->
+    <div class="container">
+        <!-- FILTROS -->
+        <div class="filtros">
+            <h2>🔍 Filtrar Produtos</h2>
+            <div class="filtros-grid">
+                <div class="filtro-item">
+                    <label>Marca</label>
+                    <select id="filtroMarca" onchange="filtrar()">
+                        <option value="">Todas</option>
+                        <option value="Nike">Nike</option>
+                        <option value="Adidas">Adidas</option>
+                        <option value="Jordan Brand">Jordan Brand</option>
+                        <option value="Puma">Puma</option>
+                        <option value="New Balance">New Balance</option>
+                        <option value="Vans">Vans</option>
+                        <option value="Converse">Converse</option>
+                        <option value="Asics">Asics</option>
+                        <option value="Reebok">Reebok</option>
+                        <option value="Skechers">Skechers</option>
+                    </select>
+                </div>
+                <div class="filtro-item">
+                    <label>Categoria</label>
+                    <select id="filtroCategoria" onchange="filtrar()">
+                        <option value="">Todas</option>
+                        <option value="Running">Running</option>
+                        <option value="Casual">Casual</option>
+                        <option value="Basquete">Basquete</option>
+                        <option value="Skateboard">Skateboard</option>
+                        <option value="Conforto">Conforto</option>
+                    </select>
+                </div>
+                <div class="filtro-item">
+                    <label>Preço Máximo</label>
+                    <input type="number" id="filtroPreco" placeholder="Ex: 1000" onchange="filtrar()">
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUTOS -->
+        <h2 class="secao-titulo">Catálogo de Tênis</h2>
+        <div class="produtos-grid" id="gridProdutos"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre</h3>
+                <ul>
+                    <li><a href="#">Sobre a KICK STORE</a></li>
+                    <li><a href="#">Nossa História</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Políticas</h3>
+                <ul>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Termos de Serviço</a></li>
+                    <li><a href="#">Devoluções</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul>
+                    <li><a href="#">(11) 99999-9999</a></li>
+                    <li><a href="#">contato@kickstore.com.br</a></li>
+                    <li><a href="#">São Paulo, SP</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 KICK STORE. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- CARRINHO MODAL -->
+    <div class="modal-carrinho" id="modalCarrinho">
+        <div class="carrinho-conteudo">
+            <div class="carrinho-header">
+                <span>MEU CARRINHO</span>
+                <button class="fechar-btn" onclick="fecharCarrinho()">✕</button>
+            </div>
+            <div class="carrinho-itens" id="itensCarrinho">
+                <div class="carrinho-vazio">Seu carrinho está vazio</div>
+            </div>
+            <div class="carrinho-resumo" id="resumoCarrinho" style="display: none;">
+                <div class="resumo-linha">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="resumo-linha">
+                    <span>Frete:</span>
+                    <span id="frete">R$ 15,00</span>
+                </div>
+                <div class="resumo-linha resumo-total">
+                    <span>TOTAL:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+                <button class="btn-finalizar" onclick="finalizarCompra()">FINALIZAR COMPRA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DADOS DOS PRODUTOS COM EMOJIS REPRESENTATIVOS
+        const produtos = [
+            // NIKE
+            { id: 1, nome: "Nike Air Max 270", marca: "Nike", categoria: "Running", preco: 899.90, descricao: "Conforto máximo com Air Max", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 2, nome: "Nike Air Force 1", marca: "Nike", categoria: "Casual", preco: 749.90, descricao: "Clássico intemporável", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 3, nome: "Nike Blazer Mid", marca: "Nike", categoria: "Casual", preco: 699.90, descricao: "Design retro moderno", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4.5 },
+            { id: 4, nome: "Nike Revolution 6", marca: "Nike", categoria: "Running", preco: 449.90, descricao: "Leve e confortável", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4 },
+            { id: 5, nome: "Nike SB Dunk Low", marca: "Nike", categoria: "Skateboard", preco: 899.90, descricao: "Skateboard premium", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 5 },
+
+            // ADIDAS
+            { id: 6, nome: "Adidas Ultraboost 22", marca: "Adidas", categoria: "Running", preco: 899.90, descricao: "Tecnologia Boost avançada", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 7, nome: "Adidas Stan Smith", marca: "Adidas", categoria: "Casual", preco: 549.90, descricao: "Minimalista elegante", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4.5 },
+            { id: 8, nome: "Adidas Superstar", marca: "Adidas", categoria: "Casual", preco: 599.90, descricao: "Ícone do streetwear", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 9, nome: "Adidas NMD R1", marca: "Adidas", categoria: "Running", preco: 699.90, descricao: "Design futurista", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4.5 },
+            { id: 10, nome: "Adidas ZX 500", marca: "Adidas", categoria: "Casual", preco: 449.90, descricao: "Retro anos 80", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4 },
+
+            // JORDAN BRAND
+            { id: 11, nome: "Air Jordan 1 Chicago", marca: "Jordan Brand", categoria: "Basquete", preco: 1299.90, descricao: "Lendário do basquete", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 12, nome: "Air Jordan 11 Space Jam", marca: "Jordan Brand", categoria: "Basquete", preco: 1599.90, descricao: "Inspirado no filme", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 13, nome: "Air Jordan 3 Black Cement", marca: "Jordan Brand", categoria: "Basquete", preco: 1399.90, descricao: "Clássico dos anos 90", emoji: "👟", tamanhos: [37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+
+            // PUMA
+            { id: 14, nome: "Puma RS-X", marca: "Puma", categoria: "Casual", preco: 599.90, descricao: "Design retro futurista", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4.5 },
+            { id: 15, nome: "Puma Suede Classic", marca: "Puma", categoria: "Casual", preco: 449.90, descricao: "Clássico elegante", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4 },
+            { id: 16, nome: "Puma Future Rider", marca: "Puma", categoria: "Running", preco: 529.90, descricao: "Conforto e estilo", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4.5 },
+
+            // NEW BALANCE
+            { id: 17, nome: "New Balance 574", marca: "New Balance", categoria: "Running", preco: 699.90, descricao: "Clássico confortável", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4.5 },
+            { id: 18, nome: "New Balance 990v6", marca: "New Balance", categoria: "Running", preco: 999.90, descricao: "Premium para corrida", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 19, nome: "New Balance 327", marca: "New Balance", categoria: "Casual", preco: 549.90, descricao: "Design moderno", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4.5 },
+
+            // VANS
+            { id: 20, nome: "Vans Old Skool", marca: "Vans", categoria: "Casual", preco: 449.90, descricao: "Ícone do skateboard", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 21, nome: "Vans Authentic", marca: "Vans", categoria: "Skateboard", preco: 399.90, descricao: "Clássico versátil", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4.5 },
+            { id: 22, nome: "Vans Slip-On", marca: "Vans", categoria: "Casual", preco: 429.90, descricao: "Conforto casual", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4 },
+
+            // CONVERSE
+            { id: 23, nome: "Converse Chuck Taylor High", marca: "Converse", categoria: "Casual", preco: 349.90, descricao: "Lendário dos anos 20", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 5 },
+            { id: 24, nome: "Converse Chuck Taylor Low", marca: "Converse", categoria: "Casual", preco: 329.90, descricao: "Versão baixa clássica", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4.5 },
+
+            // ASICS
+            { id: 25, nome: "Asics Gel-Lyte III", marca: "Asics", categoria: "Running", preco: 749.90, descricao: "Design split único", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 5 },
+            { id: 26, nome: "Asics Gel-Lyte V", marca: "Asics", categoria: "Running", preco: 799.90, descricao: "Conforto premium", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4.5 },
+
+            // REEBOK
+            { id: 27, nome: "Reebok Classic Leather", marca: "Reebok", categoria: "Casual", preco: 449.90, descricao: "Clássico atemporal", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4.5 },
+            { id: 28, nome: "Reebok Club C", marca: "Reebok", categoria: "Casual", preco: 499.90, descricao: "Elegância vintage", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4 },
+
+            // SKECHERS
+            { id: 29, nome: "Skechers Go Walk", marca: "Skechers", categoria: "Conforto", preco: 399.90, descricao: "Máximo conforto", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45], rating: 4.5 },
+            { id: 30, nome: "Skechers Arch Fit", marca: "Skechers", categoria: "Conforto", preco: 429.90, descricao: "Suporte para arco", emoji: "👟", tamanhos: [36, 37, 38, 39, 40, 41, 42, 43, 44], rating: 4 }
+        ];
+
+        let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+        let tamanhoSelecionado = {};
+
+        // INICIALIZAR
+        window.addEventListener('load', () => {
+            renderizarProdutos(produtos);
+            atualizarCarrinho();
+        });
+
+        // RENDERIZAR PRODUTOS
+        function renderizarProdutos(lista) {
+            const grid = document.getElementById('gridProdutos');
+            grid.innerHTML = '';
+
+            if (lista.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999; font-size: 18px;">Nenhum produto encontrado</div>';
+                return;
+            }
+
+            lista.forEach(produto => {
+                const stars = '⭐'.repeat(Math.floor(produto.rating));
+                const card = document.createElement('div');
+                card.className = 'produto-card';
+                card.innerHTML = `
+                    <div class="produto-imagem">${produto.emoji}</div>
+                    <div class="produto-info">
+                        <div class="produto-marca">${produto.marca}</div>
+                        <div class="produto-nome">${produto.nome}</div>
+                        <div class="produto-descricao">${produto.descricao}</div>
+                        <div class="produto-rating">${stars}</div>
+                        <div class="produto-preco">R$ ${produto.preco.toFixed(2).replace('.', ',')}</div>
+                        <div class="tamanhos" id="tam-${produto.id}">
+                            ${produto.tamanhos.map(t => `<button class="tamanho-btn" onclick="selecionarTamanho(${produto.id}, ${t})">${t}</button>`).join('')}
+                        </div>
+                        <button class="btn-comprar" onclick="adicionarCarrinho(${produto.id})">COMPRAR</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // SELECIONAR TAMANHO
+        function selecionarTamanho(produtoId, tamanho) {
+            document.querySelectorAll(`#tam-${produtoId} .tamanho-btn`).forEach(btn => {
+                btn.classList.remove('selecionado');
+            });
+            event.target.classList.add('selecionado');
+            tamanhoSelecionado[produtoId] = tamanho;
+        }
+
+        // ADICIONAR AO CARRINHO
+        function adicionarCarrinho(produtoId) {
+            const produto = produtos.find(p => p.id === produtoId);
+            const tamanho = tamanhoSelecionado[produtoId];
+
+            if (!tamanho) {
+                mostrarNotificacao('Selecione um tamanho!');
+                return;
+            }
+
+            const itemExistente = carrinho.find(item => item.id === produtoId && item.tamanho === tamanho);
+
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({
+                    id: produtoId,
+                    nome: produto.nome,
+                    preco: produto.preco,
+                    tamanho: tamanho,
+                    quantidade: 1
+                });
+            }
+
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+            mostrarNotificacao(`${produto.nome} adicionado ao carrinho!`);
+        }
+
+        // ABRIR CARRINHO
+        function abrirCarrinho() {
+            document.getElementById('modalCarrinho').classList.add('ativo');
+        }
+
+        // FECHAR CARRINHO
+        function fecharCarrinho() {
+            document.getElementById('modalCarrinho').classList.remove('ativo');
+        }
+
+        // ATUALIZAR CARRINHO
+        function atualizarCarrinho() {
+            const itensDiv = document.getElementById('itensCarrinho');
+            const resumoDiv = document.getElementById('resumoCarrinho');
+            const contadorDiv = document.getElementById('contadorCarrinho');
+
+            if (carrinho.length === 0) {
+                itensDiv.innerHTML = '<div class="carrinho-vazio">Seu carrinho está vazio</div>';
+                resumoDiv.style.display = 'none';
+                contadorDiv.textContent = '0';
+                return;
+            }
+
+            contadorDiv.textContent = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+
+            itensDiv.innerHTML = carrinho.map((item, index) => `
+                <div class="carrinho-item">
+                    <div class="carrinho-item-nome">${item.nome}</div>
+                    <div class="carrinho-item-tamanho">Tamanho: ${item.tamanho}</div>
+                    <div class="carrinho-item-preco">R$ ${item.preco.toFixed(2).replace('.', ',')}</div>
+                    <div class="carrinho-item-controle">
+                        <button class="qty-btn" onclick="mudarQuantidade(${index}, -1)">−</button>
+                        <span style="color: #fff; font-weight: bold;">${item.quantidade}</span>
+                        <button class="qty-btn" onclick="mudarQuantidade(${index}, 1)">+</button>
+                        <button class="remover-btn" onclick="removerItem(${index})">Remover</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            const frete = subtotal > 200 ? 0 : 15;
+            const total = subtotal + frete;
+
+            document.getElementById('subtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            document.getElementById('frete').textContent = frete === 0 ? 'Grátis' : `R$ ${frete.toFixed(2).replace('.', ',')}`;
+            document.getElementById('total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+            resumoDiv.style.display = 'block';
+        }
+
+        // MUDAR QUANTIDADE
+        function mudarQuantidade(index, valor) {
+            carrinho[index].quantidade += valor;
+            if (carrinho[index].quantidade <= 0) {
+                removerItem(index);
+            } else {
+                localStorage.setItem('carrinho', JSON.stringify(carrinho));
+                atualizarCarrinho();
+            }
+        }
+
+        // REMOVER ITEM
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+        }
+
+        // FINALIZAR COMPRA
+        function finalizarCompra() {
+            if (carrinho.length === 0) return;
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            mostrarNotificacao(`Compra realizada! Total: R$ ${total.toFixed(2).replace('.', ',')}`);
+            carrinho = [];
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+            fecharCarrinho();
+        }
+
+        // FILTRAR
+        function filtrar() {
+            const marca = document.getElementById('filtroMarca').value;
+            const categoria = document.getElementById('filtroCategoria').value;
+            const precoMax = parseFloat(document.getElementById('filtroPreco').value) || Infinity;
+            const busca = document.getElementById('busca').value.toLowerCase();
+
+            const filtrados = produtos.filter(p => 
+                (marca === '' || p.marca === marca) &&
+                (categoria === '' || p.categoria === categoria) &&
+                p.preco <= precoMax &&
+                (busca === '' || p.nome.toLowerCase().includes(busca))
+            );
+
+            renderizarProdutos(filtrados);
+        }
+
+        // NOTIFICACAO
+        function mostrarNotificacao(mensagem) {
+            const notif = document.createElement('div');
+            notif.className = 'notificacao';
+            notif.textContent = mensagem;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
